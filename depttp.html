@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طبع - متجر المنتجات المطبوعة</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+        * { font-family: 'Cairo', sans-serif; }
+        
+        :root {
+            --primary-dark: #3A9384;
+            --primary-light: #D8BD79;
+            --bg-light: #F5F3F0;
+            --text-dark: #2C2C2C;
+            --success: #10B981;
+            --error: #EF4444;
+            --warning: #F59E0B;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .card { animation: slideIn 0.5s ease-out; }
+        .badge-sale { animation: pulse 2s infinite; }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full m-0 p-0 bg-[#F5F3F0]">
+  <div id="app" class="h-full flex flex-col">
+   <!-- STORE VIEW -->
+   <div id="store-view" class="h-full flex flex-col">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white shadow-md">
+     <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+       <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-[#3A9384] to-[#D8BD79] flex items-center justify-center text-2xl">
+        🖼️
+       </div>
+       <div>
+        <h1 class="text-2xl font-bold text-[#3A9384]">طبع</h1>
+        <p class="text-sm text-gray-600">منتجات مطبوعة بجودة عالية</p>
+       </div>
+      </div>
+      <div class="flex gap-2">
+       <button id="cart-btn" class="relative px-4 py-2 rounded-lg bg-[#3A9384] hover:bg-[#2a7a74] text-white font-bold transition"> 🛒 السلة <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span> </button> <button id="admin-toggle-btn" class="px-4 py-2 rounded-lg bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold transition">⚙️ الإدارة</button>
+      </div>
+     </div>
+    </header><!-- Main Content -->
+    <main class="flex-1 overflow-auto">
+     <!-- Products Section -->
+     <section class="max-w-7xl mx-auto px-4 py-12">
+      <h2 class="text-3xl font-bold text-[#3A9384] mb-8">المنتجات</h2>
+      <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+       <div class="col-span-full text-center py-12">
+        <p class="text-gray-500 text-lg">لا توجد منتجات حالياً</p>
+       </div>
+      </div>
+     </section>
+    </main><!-- Footer -->
+    <footer class="bg-white border-t border-gray-200">
+     <div class="max-w-7xl mx-auto px-4 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+       <div>
+        <h3 class="font-bold text-[#3A9384] mb-3">عن المتجر</h3>
+        <p class="text-gray-600 text-sm">متجر متخصص في المنتجات المطبوعة عالية الجودة</p>
+       </div>
+       <div>
+        <h3 class="font-bold text-[#3A9384] mb-3">تواصل معنا</h3>
+        <p class="text-gray-600 text-sm">البريدinfo@.com<br>
+          الهاتف: </p>
+       </div>
+       <div>
+        <h3 class="font-bold text-[#3A9384] mb-3">ساعات العمل</h3>
+        <p class="text-gray-600 text-sm">دائماً<br>
+          24/7</p>
+       </div>
+      </div>
+     </div>
+    </footer><!-- Cart Modal -->
+    <div id="cart-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+     <div class="bg-white rounded-2xl p-8 max-w-2xl w-full max-h-96 overflow-y-auto">
+      <h3 class="text-2xl font-bold text-[#3A9384] mb-6">سلة التسوق</h3>
+      <div id="cart-items" class="space-y-4 mb-6">
+       <p class="text-gray-500 text-center py-8">السلة فارغة</p>
+      </div>
+      <div class="border-t border-gray-200 pt-4">
+       <div class="flex justify-between items-center mb-4">
+        <span class="text-lg font-bold text-gray-800">الإجمالي:</span> <span id="cart-total" class="text-2xl font-bold text-[#D8BD79]">0 د.ع</span>
+       </div>
+       <div class="flex gap-3">
+        <button id="checkout-btn" class="flex-1 px-4 py-2 rounded-lg bg-[#3A9384] hover:bg-[#2a7a74] text-white font-bold transition">الدفع</button> <button id="close-cart-btn" class="flex-1 px-4 py-2 rounded-lg bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold transition">إغلاق</button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- ADMIN VIEW -->
+   <div id="admin-view" class="hidden h-full flex flex-col">
+    <!-- Admin Header -->
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-[#3A9384] to-[#D8BD79] shadow-lg">
+     <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-white">لوحة الإدارة</h1><button id="logout-btn" class="px-4 py-2 rounded-lg bg-white text-[#3A9384] font-bold hover:bg-gray-100 transition">خروج</button>
+     </div>
+    </header><!-- Admin Tabs -->
+    <div class="bg-white border-b border-gray-200">
+     <div class="max-w-7xl mx-auto px-4 flex gap-4">
+      <button class="admin-tab active px-6 py-3 font-bold text-[#3A9384] border-b-4 border-[#3A9384]" data-tab="products">📦 المنتجات</button> <button class="admin-tab px-6 py-3 font-bold text-gray-600 border-b-4 border-transparent hover:text-[#3A9384]" data-tab="orders">📋 الطلبات</button> <button class="admin-tab px-6 py-3 font-bold text-gray-600 border-b-4 border-transparent hover:text-[#3A9384]" data-tab="settings">⚙️ الإعدادات</button>
+     </div>
+    </div><!-- Admin Content -->
+    <main class="flex-1 overflow-auto">
+     <div class="max-w-7xl mx-auto px-4 py-8">
+      <!-- Products Tab -->
+      <div id="tab-products" class="admin-tab-content">
+       <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-[#3A9384]">إدارة المنتجات</h2><button id="add-product-admin-btn" class="px-6 py-2 rounded-lg bg-[#3A9384] hover:bg-[#2a7a74] text-white font-bold transition">➕ إضافة منتج</button>
+       </div>
+       <div id="admin-products-list" class="space-y-4">
+        <p class="text-gray-500 text-center py-12">لا توجد منتجات</p>
+       </div>
+      </div><!-- Orders Tab -->
+      <div id="tab-orders" class="admin-tab-content hidden">
+       <h2 class="text-2xl font-bold text-[#3A9384] mb-6">الطلبات</h2>
+       <div id="admin-orders-list" class="space-y-4">
+        <p class="text-gray-500 text-center py-12">لا توجد طلبات</p>
+       </div>
+      </div><!-- Settings Tab -->
+      <div id="tab-settings" class="admin-tab-content hidden">
+       <h2 class="text-2xl font-bold text-[#3A9384] mb-6">الإعدادات</h2>
+       <div class="bg-white rounded-lg p-6 shadow-md max-w-2xl">
+        <div class="space-y-6">
+         <div><label class="block font-bold text-gray-800 mb-2">الشعار</label>
+          <div class="flex gap-3 mb-3">
+           <div class="w-16 h-16 rounded-lg bg-gradient-to-br from-[#3A9384] to-[#D8BD79] flex items-center justify-center text-4xl overflow-hidden" id="logo-preview">
+            🖼️
+           </div>
+           <div class="flex-1"><input type="file" id="logo-upload" accept="image/*" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#3A9384]">
+            <p class="text-xs text-gray-500 mt-2">حمّل صورة PNG أو JPG</p>
+           </div>
+          </div><input type="text" id="settings-logo" placeholder="🖼️" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#3A9384]">
+         </div>
+         <div>
+          <label class="block font-bold text-gray-800 mb-2">اسم المتجر</label> <input type="text" id="settings-name" placeholder="طبع" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#3A9384]">
+         </div>
+         <div>
+          <label class="block font-bold text-gray-800 mb-2">الوصف</label> <input type="text" id="settings-desc" placeholder="منتجات مطبوعة بجودة عالية" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#3A9384]">
+         </div><button id="save-settings-btn" class="w-full px-4 py-2 rounded-lg bg-[#3A9384] hover:bg-[#2a7a74] text-white font-bold transition">حفظ الإعدادات</button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </main>
+   </div><!-- Login Modal -->
+   <div id="login-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl">
+     <h3 class="text-2xl font-bold text-[#3A9384] mb-6 text-center">دخول الإدارة</h3><input type="password" id="login-password" placeholder="أدخل رمز الدخول" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#3A9384] mb-4">
+     <div class="flex gap-3">
+      <button id="login-btn" class="flex-1 px-4 py-2 rounded-lg bg-[#3A9384] hover:bg-[#2a7a74] text-white font-bold transition">دخول</button> <button id="cancel-login-btn" class="flex-1 px-4 py-2 rounded-lg bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold transition">إلغاء</button>
+     </div>
+    </div>
+   </div><!-- Add Product Modal (Admin) -->
+   <div id="add-product-modal-admin" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-8 max-w-2xl w-full shadow-2xl overflow-y-auto max-h-96">
+     <h3 class="text-2xl font-bold text-[#3A9384] mb-6">إضافة منتج جديد</h3>
+     <form id="product-form-admin" class="space-y-4">
+      <div>
+       <label class="block font-bold text-gray-800 mb-2">اسم المنتج</label> <input type="text" id="admin-product-name" placeholder="مثلاً: صورة مؤطرة" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#3A9384]">
+      </div>
+      <div>
+       <label class="block font-bold text-gray-800 mb-2">السعر (دينار عراقي)</label> <input type="number" id="admin-product-price" placeholder="15000" required step="0.01" min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#3A9384]">
+      </div>
+      <div>
+       <label class="block font-bold text-gray-800 mb-2">الوصف</label> <textarea id="admin-product-desc" placeholder="وصف المنتج..." rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#3A9384] resize-none"></textarea>
+      </div>
+      <div>
+       <label class="block font-bold text-gray-800 mb-2">رابط الصورة</label> <input type="url" id="admin-product-image" placeholder="https://example.com/image.jpg" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#3A9384]">
+      </div>
+      <div>
+       <label class="block font-bold text-gray-800 mb-2">المخزون</label> <input type="number" id="admin-product-stock" placeholder="10" required min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#3A9384]">
+      </div>
+      <div class="flex gap-3">
+       <button type="submit" class="flex-1 px-4 py-2 rounded-lg bg-[#3A9384] hover:bg-[#2a7a74] text-white font-bold transition">حفظ</button> <button type="button" id="cancel-add-product-btn" class="flex-1 px-4 py-2 rounded-lg bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold transition">إلغاء</button>
+      </div>
+     </form>
+    </div>
+   </div>
+  </div>
+  <script>
+        const SUPABASE_URL = 'https://ywnvaluyogvdeqoovriw.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_3sSjRb8ekQSJ3PPRiaYW-w_o6Go4QPh';
+        const ADMIN_PASSWORD = 'admin123';
+
+        let allProducts = [];
+        let allOrders = [];
+        let cart = [];
+        let storeSettings = {
+            logo: '🖼️',
+            name: 'طبع',
+            desc: 'منتجات مطبوعة بجودة عالية'
+        };
+
+        // Initialize Data SDK
+        const dataHandler = {
+            onDataChanged(data) {
+                allProducts = data;
+                renderStoreProducts();
+                renderAdminProducts();
+            }
+        };
+
+        async function initDataSDK() {
+            const result = await window.dataSdk.init(dataHandler);
+            if (!result.isOk) console.error('Failed to init Data SDK');
+        }
+
+        // Render Store Products
+        function renderStoreProducts() {
+            const grid = document.getElementById('products-grid');
+            if (allProducts.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center py-12"><p class="text-gray-500 text-lg">لا توجد منتجات حالياً</p></div>';
+                return;
+            }
+
+            grid.innerHTML = allProducts.map(product => `
+                <div class="card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition border border-gray-200">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="${product.image || 'https://via.placeholder.com/300x200'}" alt="${product.name}" loading="lazy" class="w-full h-full object-cover">
+                        ${product.stock === 0 ? '<div class="absolute inset-0 bg-black/60 flex items-center justify-center"><span class="text-white font-bold">نفذ المخزون</span></div>' : ''}
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-bold text-[#3A9384] mb-2">${product.name}</h3>
+                        <p class="text-sm text-gray-600 mb-3 line-clamp-2">${product.desc || 'منتج ممتاز'}</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xl font-bold text-[#D8BD79]">${product.price} د.ع</span>
+                            <span class="text-sm text-gray-500">المخزون: ${product.stock}</span>
+                        </div>
+                        <button onclick="addToCart('${product.__backendId}')" class="w-full px-3 py-2 rounded-lg bg-[#3A9384] hover:bg-[#2a7a74] text-white font-bold transition" ${product.stock === 0 ? 'disabled' : ''}>🛒 إضافة</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Admin Products
+        function renderAdminProducts() {
+            const list = document.getElementById('admin-products-list');
+            if (allProducts.length === 0) {
+                list.innerHTML = '<p class="text-gray-500 text-center py-12">لا توجد منتجات</p>';
+                return;
+            }
+
+            list.innerHTML = allProducts.map(product => `
+                <div class="bg-white rounded-lg p-4 shadow-md border-l-4 border-[#3A9384] flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-gray-800">${product.name}</h3>
+                        <p class="text-sm text-gray-600">${product.price} د.ع | المخزون: ${product.stock}</p>
+                    </div>
+                    <button onclick="deleteProductAdmin('${product.__backendId}')" class="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white font-bold transition">حذف</button>
+                </div>
+            `).join('');
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = allProducts.find(p => p.__backendId === productId);
+            if (!product || product.stock === 0) return;
+
+            const cartItem = cart.find(item => item.__backendId === productId);
+            if (cartItem) cartItem.quantity++;
+            else cart.push({ ...product, quantity: 1 });
+
+            updateCartUI();
+        }
+
+        // Update Cart UI
+        function updateCartUI() {
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            document.getElementById('cart-count').textContent = cartCount;
+            document.getElementById('cart-total').textContent = cartTotal.toFixed(0) + ' د.ع';
+
+            const cartItemsContainer = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="text-gray-500 text-center py-8">السلة فارغة</p>';
+            } else {
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between p-3 bg-gray-100 rounded-lg">
+                        <div class="flex-1">
+                            <p class="font-bold text-gray-800">${item.name}</p>
+                            <p class="text-sm text-gray-600">${item.price} د.ع × ${item.quantity} = ${(item.price * item.quantity).toFixed(0)} د.ع</p>
+                        </div>
+                        <button onclick="removeFromCart('${item.__backendId}')" class="px-2 py-1 rounded bg-red-500 text-white text-sm font-bold">حذف</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Remove from Cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.__backendId !== productId);
+            updateCartUI();
+        }
+
+        // Delete Product (Admin)
+        async function deleteProductAdmin(productId) {
+            const product = allProducts.find(p => p.__backendId === productId);
+            if (!product) return;
+            const result = await window.dataSdk.delete(product);
+            if (!result.isOk) alert('خطأ في الحذف');
+        }
+
+        // Admin Auth
+        document.getElementById('admin-toggle-btn').addEventListener('click', () => {
+            document.getElementById('login-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('login-btn').addEventListener('click', () => {
+            const password = document.getElementById('login-password').value;
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('login-modal').classList.add('hidden');
+                document.getElementById('store-view').classList.add('hidden');
+                document.getElementById('admin-view').classList.remove('hidden');
+                loadAdminSettings();
+            } else {
+                alert('رمز الدخول خاطئ');
+            }
+            document.getElementById('login-password').value = '';
+        });
+
+        document.getElementById('cancel-login-btn').addEventListener('click', () => {
+            document.getElementById('login-modal').classList.add('hidden');
+            document.getElementById('login-password').value = '';
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            document.getElementById('admin-view').classList.add('hidden');
+            document.getElementById('store-view').classList.remove('hidden');
+        });
+
+        // Admin Tabs
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active', 'border-[#3A9384]', 'text-[#3A9384]'));
+                document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
+                
+                tab.classList.add('active', 'border-[#3A9384]', 'text-[#3A9384]');
+                document.getElementById('tab-' + tab.dataset.tab).classList.remove('hidden');
+            });
+        });
+
+        // Add Product Admin
+        document.getElementById('add-product-admin-btn').addEventListener('click', () => {
+            document.getElementById('add-product-modal-admin').classList.remove('hidden');
+        });
+
+        document.getElementById('cancel-add-product-btn').addEventListener('click', () => {
+            document.getElementById('add-product-modal-admin').classList.add('hidden');
+        });
+
+        document.getElementById('product-form-admin').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const result = await window.dataSdk.create({
+                name: document.getElementById('admin-product-name').value,
+                price: parseFloat(document.getElementById('admin-product-price').value),
+                desc: document.getElementById('admin-product-desc').value,
+                image: document.getElementById('admin-product-image').value,
+                stock: parseInt(document.getElementById('admin-product-stock').value),
+                createdAt: new Date().toISOString()
+            });
+            if (result.isOk) {
+                document.getElementById('add-product-modal-admin').classList.add('hidden');
+                document.getElementById('product-form-admin').reset();
+            } else {
+                alert('خطأ في الإضافة');
+            }
+        });
+
+        // Admin Settings
+        function loadAdminSettings() {
+            document.getElementById('settings-logo').value = storeSettings.logo;
+            document.getElementById('settings-name').value = storeSettings.name;
+            document.getElementById('settings-desc').value = storeSettings.desc;
+        }
+
+        // Handle Logo Upload
+        document.getElementById('logo-upload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const dataUrl = event.target.result;
+                document.getElementById('settings-logo').value = dataUrl;
+                document.getElementById('logo-preview').innerHTML = `<img src="${dataUrl}" alt="الشعار" class="w-full h-full object-cover">`;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('save-settings-btn').addEventListener('click', () => {
+            storeSettings.logo = document.getElementById('settings-logo').value;
+            storeSettings.name = document.getElementById('settings-name').value;
+            storeSettings.desc = document.getElementById('settings-desc').value;
+            
+            // Update logo in header
+            document.querySelector('.w-12.h-12').innerHTML = `<img src="${storeSettings.logo}" alt="الشعار" class="w-full h-full object-cover">`;
+            document.querySelector('h1').textContent = storeSettings.name;
+            document.querySelector('p.text-sm.text-gray-600').textContent = storeSettings.desc;
+            
+            alert('تم حفظ الإعدادات بنجاح');
+        });
+
+        // Cart Modal
+        document.getElementById('cart-btn').addEventListener('click', () => {
+            document.getElementById('cart-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('close-cart-btn').addEventListener('click', () => {
+            document.getElementById('cart-modal').classList.add('hidden');
+        });
+
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('السلة فارغة');
+                return;
+            }
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert('تم استلام طلبك بنجاح!\nالإجمالي: ' + total.toFixed(0) + ' د.ع');
+            cart = [];
+            updateCartUI();
+            document.getElementById('cart-modal').classList.add('hidden');
+        });
+
+        // Initialize
+        initDataSDK();
+        updateCartUI();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d3721ec235cd602',t:'MTc3MjAyMTc3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
